@@ -1,6 +1,6 @@
 # Deep learning for motor-imagery EEG: from a random split to cross-subject decoding
 
-**Rania Kherba** · BSc (Hons) Computer Science, Albukhary International University · [github.com/Rania-k](https://github.com/Rania-k)
+**Rania Kherba** · BSc (Hons) Computer Science· [github.com/Rania-k](https://github.com/Rania-k)
 
 This repository contains my work on decoding **imagined movements from EEG** with the public **BCI Competition IV 2a** dataset (9 participants, 22 EEG channels, 4 classes: left hand, right hand, feet, tongue).
 
@@ -44,7 +44,7 @@ To run locally: `pip install -r requirements.txt`, then open the notebooks in Ju
 
 ## Results
 
-Results are written to `results/` when the notebooks are run. Summary tables will be added here after the full runs.
+Results are written to `results/`.
 
 | Notebook | Protocol | Best model | Accuracy | Kappa |
 |---|---|---|---|---|
@@ -53,17 +53,7 @@ Results are written to `results/` when the notebooks are run. Summary tables wil
 | 02 | session 1 → session 2 | | | |
 | 02 | leave-one-subject-out (with EA) | | | |
 
-## Status and next steps
 
-- [x] Reproduce the original models with a documented pipeline
-- [x] Honest evaluation protocols (session-to-session and cross-subject)
-- [ ] Full runs and results tables
-- [ ] Few-shot calibration with a handful of trials from a new user
-- [ ] CVAE data augmentation inside the cross-subject loop
-
-## Related work
-
-These experiments come from a manuscript in preparation with B. Riskhan and K. Hussain (Albukhary International University) on deep learning for brain–computer interfaces.
 
 ## References
 
