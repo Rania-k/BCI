@@ -10,6 +10,7 @@ It has two parts:
 |---|---|---|
 | [`01_baseline_reproduction.ipynb`](01_baseline_reproduction.ipynb) | Re-implements my original experiments: Conv1D CNN, SimpleRNN, deep belief network (stacked RBMs) and a variational autoencoder (VAE) that generates synthetic EEG. Then runs a **leave-one-subject-out reality check**. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rania-k/BCI/blob/main/01_baseline_reproduction.ipynb) |
 | [`02_improved_pipeline.ipynb`](02_improved_pipeline.ipynb) | Rebuilds the study with honest evaluation and current methods: MNE/MOABB preprocessing, CSP + LDA, Riemannian tangent space, **EEGNet**, **Euclidean alignment** for cross-subject transfer, and a **quantitative evaluation of synthetic EEG** with a class-conditional VAE. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rania-k/BCI/blob/main/02_improved_pipeline.ipynb) |
+| [`03_advanced_pipeline.ipynb`](03_advanced_pipeline.ipynb) | Pushes accuracy further: longer motor-imagery window, per-session re-centering, filter-bank tangent space, EEGNet with augmentation, **ATCNet** (attention + temporal convolutions), an ensemble, and **few-shot calibration** of a cross-subject model with 48 trials from a new person. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rania-k/BCI/blob/main/03_advanced_pipeline.ipynb) |
 
 ## Why two notebooks
 
@@ -48,12 +49,20 @@ Results are written to `results/`.
 
 | Notebook | Protocol | Best model | Accuracy | Kappa |
 |---|---|---|---|---|
-| 01 | random trial split | | | |
-| 01 | leave-one-subject-out | | | |
-| 02 | session 1 → session 2 | | | |
-| 02 | leave-one-subject-out (with EA) | | | |
+| 01 | random trial split | SimpleRNN | 28.3% | 0.04 |
+| 01 | leave-one-subject-out | SimpleRNN | 27.8% | 0.04 |
+| 02 | session 1 → session 2 | Riemannian tangent space + LR | **66.5%** | **0.55** |
+| 02 | leave-one-subject-out | EEGNet + Euclidean alignment | **46.5%** | **0.29** |
+| 03 | session 1 → session 2 | *to be run* | | |
+| 03 | leave-one-subject-out / few-shot calibration | *to be run* | | |
 
+Chance level is 25% (4 balanced classes). Kappa is the official competition metric.
 
+**What the results show**
+- With a strict trial-level split, the original CNN, RNN and DBN stay at chance level (notebook 01). The ~86% obtained in my earlier experiments was therefore not reproducible under a clean evaluation.
+- Established methods work well within a person across days (66.5%, kappa 0.55), with large differences between participants (45% to 83%).
+- Decoding a person the model has never seen is much harder (46.5%); Euclidean alignment helps only slightly.
+- The conditional VAE's synthetic EEG is easily distinguished from real EEG (AUC 1.00) but still carries some class information (34% train-on-synthetic, test-on-real, vs 52% train-on-real).
 
 ## References
 
