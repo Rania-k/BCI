@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Motor-imagery EEG decoding on BCI Competition IV 2a: reproduction and improved pipelines"
+authors:
+  - family-names: Kherba
+    given-names: Rania
+type: software
+repository-code: "https://github.com/Rania-k/BCI"
+date-released: 2026-12-23
+keywords:
+  - brain-computer interface
+  - EEG
+  - motor imagery
+  - Riemannian geometry
+  - EEGNet

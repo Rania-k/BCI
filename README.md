@@ -65,6 +65,14 @@ Chance level is 25% (4 balanced classes). Kappa is the official competition metr
 - Notebook 03 raises session-to-session accuracy from 66.5% to **77.9%** (kappa 0.71) by averaging four models (Riemannian tangent space, filter-bank tangent space, EEGNet, ATCNet), with a 0.5–4 s window and per-session re-centering. The ensemble beats notebook 02's best model for every one of the 9 participants (gains of 6 to 17 points; Wilcoxon signed-rank p = 0.004). Re-centering uses the unlabelled trials of session 2, so this is a semi-supervised (transductive) setting, not a strictly online one.
 - The conditional VAE's synthetic EEG is easily distinguished from real EEG (AUC 1.00) but still carries some class information (34% train-on-synthetic, test-on-real, vs 52% train-on-real).
 
+## Next steps
+
+Planned improvements are listed in [ROADMAP.md](ROADMAP.md).
+
+## Citing this work
+
+Author: Rania Kherba. If you use this code or its results, please cite it (see `CITATION.cff`, or use GitHub's "Cite this repository" button).
+
 ## References
 
 - Brunner, C. et al. (2008). *BCI Competition 2008 – Graz data set A.*
